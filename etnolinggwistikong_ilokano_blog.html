@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fil" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etnolinggwistikong Pangkat na Ilokano - Blog Post</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ilokano: {
+                            50: '#fdf8f6',
+                            100: '#fbeee6',
+                            500: '#c85a17', // Terracotta inspired by northern clay/earth
+                            600: '#aa4710',
+                            700: '#85360b',
+                            800: '#682a0b',
+                            900: '#53230a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-pattern {
+            background-color: #2b1406;
+            background-image: radial-gradient(rgba(200, 90, 23, 0.2) 1px, transparent 1px), radial-gradient(rgba(200, 90, 23, 0.1) 1px, #1a0c03 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased selection:bg-ilokano-500 selection:text-white">
+
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200 shadow-sm transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-ilokano-500 flex items-center justify-center text-white font-bold text-xl shadow-md">
+                    <i class="fa-solid fa-mountain-sun"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-semibold tracking-wider uppercase text-ilokano-600 block">Indibidwal na Gawain</span>
+                    <h1 class="text-lg font-bold text-stone-900 leading-tight">Etnolinggwistikong Ilokano</h1>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-stone-600">
+                <a href="#panimula" class="hover:text-ilokano-600 transition">Panimula</a>
+                <a href="#pinagmulan" class="hover:text-ilokano-600 transition">Pinagmulan</a>
+                <a href="#pagpapahalaga" class="hover:text-ilokano-600 transition">Pagpapahalaga</a>
+                <a href="#salita" class="hover:text-ilokano-600 transition font-semibold text-ilokano-600">10 Salita</a>
+                <a href="#kongklusyon" class="hover:text-ilokano-600 transition">Buod</a>
+            </nav>
+
+            <div class="flex items-center space-x-2">
+                <button onclick="toggleAudioReader()" id="readBtn" class="flex items-center space-x-2 bg-ilokano-50 hover:bg-ilokano-100 text-ilokano-700 px-4 py-2 rounded-full text-sm font-medium transition shadow-sm border border-ilokano-200">
+                    <i class="fa-solid fa-volume-high" id="readIcon"></i>
+                    <span id="readText">Pakinggan ang Blog</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-pattern text-white py-20 lg:py-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10 fade-in">
+            <span class="inline-flex items-center gap-2 bg-ilokano-500/30 border border-ilokano-500/50 text-orange-200 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-6 backdrop-blur-sm">
+                <i class="fa-solid fa-book-open"></i> Blog Post & Pag-aaral
+            </span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                Ang Etnolinggwistikong <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-200">Pangkat na Ilokano</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-stone-300 max-w-2xl mx-auto font-light leading-relaxed mb-8">
+                Isang paglalakbay sa kultura, wika, tradisyon, at mga pagpapahalaga ng isa sa pinakamahalagang pangkat etnolinggwistiko sa Pilipinas.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#salita" class="bg-ilokano-500 hover:bg-ilokano-600 text-white font-medium px-6 py-3.5 rounded-xl shadow-lg transition flex items-center space-x-2">
+                    <i class="fa-solid fa-language"></i>
+                    <span>Tuklasin ang 10 Salitang Ilokano</span>
+                </a>
+                <a href="#panimula" class="bg-stone-800/80 hover:bg-stone-800 text-stone-200 font-medium px-6 py-3.5 rounded-xl border border-stone-700 transition flex items-center space-x-2">
+                    <i class="fa-solid fa-arrow-down"></i>
+                    <span>Basahin ang Blog</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 -mt-10 relative z-20 space-y-12">
+
+        <!-- Section: Ano ang Etnolinggwistikong Ilokano -->
+        <article id="panimula" class="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-stone-100 transition hover:shadow-2xl">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-orange-100 text-ilokano-600 flex items-center justify-center text-xl font-bold">
+                    <i class="fa-solid fa-earth-asia"></i>
+                </div>
+                <div>
+                    <span class="text-xs uppercase font-bold text-ilokano-600 tracking-wider">Bahagi 1</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-stone-900">Ano ang Etnolinggwistikong Ilokano?</h2>
+                </div>
+            </div>
+            
+            <div class="prose prose-stone max-w-none text-stone-700 space-y-4 text-base sm:text-lg leading-relaxed">
+                <p>
+                    Ang mga Ilokano ay isang etnolinggwistikong pangkat sa Pilipinas na may sariling wika, kultura, tradisyon, at pagkakakilanlan. Ang wikang Ilokano ay isa sa mga pangunahing wika sa bansa at malawak na ginagamit sa Hilagang Luzon, partikular sa mga lalawigan ng <strong>Ilocos Norte, Ilocos Sur, La Union, at Abra</strong>. Ginagamit din ito sa ilang bahagi ng Pangasinan, Cagayan Valley, at Cordillera.
+                </p>
+                <div class="p-6 bg-ilokano-50 border-l-4 border-ilokano-500 rounded-r-2xl my-6">
+                    <p class="text-ilokano-900 font-medium italic m-0">
+                        "Bilang isang etnolinggwistikong pangkat, ang mga Ilokano ay hindi lamang nakikilala dahil sa kanilang wika. Nakikilala rin sila sa kanilang mga kaugalian, tradisyon, paraan ng pamumuhay, at mga pagpapahalagang ipinapasa mula sa isang henerasyon patungo sa susunod."
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <!-- Section: Pinagmulan ng mga Ilokano -->
+        <article id="pinagmulan" class="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-stone-100 transition hover:shadow-2xl">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl font-bold">
+                    <i class="fa-solid fa-landmark-dome"></i>
+                </div>
+                <div>
+                    <span class="text-xs uppercase font-bold text-amber-700 tracking-wider">Bahagi 2</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-stone-900">Pinagmulan ng mga Ilokano</h2>
+                </div>
+            </div>
+            
+            <div class="prose prose-stone max-w-none text-stone-700 space-y-4 text-base sm:text-lg leading-relaxed">
+                <p>
+                    Ang mga Ilokano ay nagmula at matagal nang naninirahan sa hilagang bahagi ng Luzon, lalo na sa rehiyon ng Ilocos. Ang kanilang pamumuhay ay malapit na konektado sa kanilang kapaligiran. Marami sa kanila ay naging magsasaka, mangingisda, at manggagawa.
+                </p>
+                <p>
+                    Dahil sa kanilang kasaysayan at pamumuhay, nabuo ang isang kulturang nagpapahalaga sa kasipagan, pagtitiyaga, pamilya, pagtutulungan, at pagiging matipid. Ang mga pagpapahalagang ito ay makikita sa kanilang pang-araw-araw na pamumuhay at sa paraan ng pakikitungo nila sa ibang tao.
+                </p>
+                
+                <!-- Quick stats grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                    <div class="bg-stone-50 p-5 rounded-2xl border border-stone-200 text-center">
+                        <i class="fa-solid fa-wheat-awn text-ilokano-600 text-2xl mb-2"></i>
+                        <h4 class="font-bold text-stone-900">Agrikultura</h4>
+                        <p class="text-sm text-stone-600 mt-1">Magsasaka at manggagawa sa lupa</p>
+                    </div>
+                    <div class="bg-stone-50 p-5 rounded-2xl border border-stone-200 text-center">
+                        <i class="fa-solid fa-handshake text-ilokano-600 text-2xl mb-2"></i>
+                        <h4 class="font-bold text-stone-900">Pagtutulungan</h4>
+                        <p class="text-sm text-stone-600 mt-1">Bayanihan at pagkakaisa</p>
+                    </div>
+                    <div class="bg-stone-50 p-5 rounded-2xl border border-stone-200 text-center">
+                        <i class="fa-solid fa-shield-heart text-ilokano-600 text-2xl mb-2"></i>
+                        <h4 class="font-bold text-stone-900">Pagpapahalaga</h4>
+                        <p class="text-sm text-stone-600 mt-1">Kasipagan at pagiging matipid</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Section: Mga Pagpapahalaga ng mga Ilokano -->
+        <article id="pagpapahalaga" class="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-stone-100 transition hover:shadow-2xl">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-orange-100 text-ilokano-600 flex items-center justify-center text-xl font-bold">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                <div>
+                    <span class="text-xs uppercase font-bold text-ilokano-600 tracking-wider">Bahagi 3</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-stone-900">Mga Pagpapahalaga ng mga Ilokano</h2>
+                </div>
+            </div>
+            
+            <div class="prose prose-stone max-w-none text-stone-700 space-y-4 text-base sm:text-lg leading-relaxed">
+                <p>
+                    Sa aking pag-aaral, nalaman ko na mahalaga sa mga Ilokano ang paggalang sa nakatatanda at pagmamahal sa pamilya. Mahalaga rin sa kanila ang pagiging masipag at matiyaga sa trabaho upang makatulong sa kanilang pamilya.
+                </p>
+                <p>
+                    Pinahahalagahan din nila ang kanilang sariling wika at tradisyon. Sa pamamagitan ng paggamit ng wikang Ilokano, naipapakita nila ang kanilang pagkakakilanlan at naipapasa nila sa mga kabataan ang kanilang kultura.
+                </p>
+            </div>
+        </article>
+
+        <!-- Section: 10 Salita o Pahayag na Nagpapakita ng Kanilang Kultura (Interactive Cards) -->
+        <article id="salita" class="bg-gradient-to-br from-stone-900 to-stone-800 text-white rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 opacity-15 text-9xl text-ilokano-500 pointer-events-none">
+                <i class="fa-solid fa-comments"></i>
+            </div>
+            <div class="relative z-10">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-xs uppercase font-bold text-orange-400 tracking-wider">Bahagi 4</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">10 Salita o Pahayag na Nagpapakita ng Kultura</h2>
+                    </div>
+                    <span class="bg-ilokano-500/40 border border-ilokano-500 text-orange-200 text-xs px-3.5 py-1.5 rounded-full font-medium w-fit">
+                        I-click ang bawat salita para sa kahulugan
+                    </span>
+                </div>
+
+                <p class="text-stone-300 text-sm sm:text-base mb-8">
+                    Narito ang sampung mahalagang salita at pahayag sa wikang Ilokano na sumasalamin sa kanilang kagandahang-asal at kultura:
+                </p>
+
+                <!-- Grid of 10 words -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    
+                    <!-- 1 -->
+                    <div class="bg-stone-800/90 border border-stone-700/80 rounded-2xl p-5 hover:border-ilokano-500 transition duration-300 group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-orange-400 uppercase tracking-widest">Salita 01</span>
+                            <span class="bg-stone-700 text-stone-300 text-xs px-2.5 py-1 rounded-lg group-hover:bg-ilokano-500 group-hover:text-white transition">Paggalang</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">1. Apo</h3>
+                        <p class="text-stone-300 text-sm">Magalang na tawag sa nakatatanda; nagpapakita ng mataas na paggalang.</p>
+                    </div>
+
+                    <!-- 2 -->
+                    <div class="bg-stone-800/90 border border-stone-700/80 rounded-2xl p-5 hover:border-ilokano-500 transition duration-300 group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-orange-400 uppercase tracking-widest">Salita 02</span>
+                            <span class="bg-stone-700 text-stone-300 text-xs px-2.5 py-1 rounded-lg group-hover:bg-ilokano-500 group-hover:text-white transition">Paggalang</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">2. Manong</h3>
+                        <p class="text-stone-300 text-sm">Tawag sa nakatatandang lalaki; nagpapakita ng paggalang sa nakakausap.</p>
+                    </div>
+
+                    <!-- 3 -->
+                    <div class="bg-stone-800/90 border border-stone-700/80 rounded-2xl p-5 hover:border-ilokano-500 transition duration-300 group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-orange-400 uppercase tracking-widest">Salita 03</span>
+                            <span class="bg-stone-700 text-stone-300 text-xs px-2.5 py-1 rounded-lg group-hover:bg-ilokano-500 group-hover:text-white transition">Paggalang</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">3. Manang</h3>
+                        <p class="text-stone-300 text-sm">Tawag sa nakatatandang babae; nagpapakita ng magandang asal.</p>
+                    </div>
+
+                    <!-- 4 -->
+                    <div class="bg-stone-800/90 border border-stone-700/80 rounded-2xl p-5 hover:border-ilokano-500 transition duration-300 group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-orange-400 uppercase tracking-widest">Salita 04</span>
+                            <span class="bg-stone-700 text-stone-300 text-xs px-2.5 py-1 rounded-lg group-hover:bg-ilokano-500 group-hover:text-white transition">Pagbati</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">4. Naimbag a bigat</h3>
+                        <p class="text-stone-300 text-sm">Pagbati na nangangahulugang magandang umaga; nagpapakita ng pagiging magalang.</p>
+                    </div>
+
+                    <!-- 5 -->
+                    <div class="bg-stone-800/90 border border-stone-700/80 rounded-2xl p-5 hover:border-ilokano-500 transition duration-300 group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-orange-400 uppercase tracking-widest">Salita 05</span>
+                            <span class="bg-stone-700 text-stone-300 text-xs px-2.5 py-1 rounded-lg group-hover:bg-ilokano-500 group-hover:text-white transition">Pasasalamat</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">5. Agyamanak</h3>
+                        <p class="text-stone-300 text-sm">Nangangahulugang “salamat”; nagpapakita ng pagpapahalaga at pasasalamat.</p>
+                    </div>
+
+                    <!-- 6 -->
+                    <div class="bg-stone-800/90 border border-stone-700/80 rounded-2xl p-5 hover:border-ilokano-500 transition duration-300 group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-orange-400 uppercase tracking-widest">Salita 06</span>
+                            <span class="bg-stone-700 text-stone-300 text-xs px-2.5 py-1 rounded-lg group-hover:bg-ilokano-500 group-hover:text-white transition">Pagmamahal</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">6. Ayat</h3>
+                        <p class="text-stone-300 text-sm">Nangangahulugang pagmamahal; nagpapakita ng pagpapahalaga sa pamilya at kapwa.</p>
+                    </div>
+
+                    <!-- 7 -->
+                    <div class="bg-stone-800/90 border border-stone-700/80 rounded-2xl p-5 hover:border-ilokano-500 transition duration-300 group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-orange-400 uppercase tracking-widest">Salita 07</span>
+                            <span class="bg-stone-700 text-stone-300 text-xs px-2.5 py-1 rounded-lg group-hover:bg-ilokano-500 group-hover:text-white transition">Positibo</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">7. Naimbag</h3>
+                        <p class="text-stone-300 text-sm">Nangangahulugang mabuti o maganda; ginagamit sa positibong pakikipag-usap.</p>
+                    </div>
+
+                    <!-- 8 -->
+                    <div class="bg-stone-800/90 border border-stone-700/80 rounded-2xl p-5 hover:border-ilokano-500 transition duration-300 group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-orange-400 uppercase tracking-widest">Salita 08</span>
+                            <span class="bg-stone-700 text-stone-300 text-xs px-2.5 py-1 rounded-lg group-hover:bg-ilokano-500 group-hover:text-white transition">Kagandahan</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">8. Napintas</h3>
+                        <p class="text-stone-300 text-sm">Nangangahulugang maganda; nagpapakita ng pagpapahalaga sa kagandahan ng paligid o likha.</p>
+                    </div>
+
+                    <!-- 9 -->
+                    <div class="bg-stone-800/90 border border-stone-700/80 rounded-2xl p-5 hover:border-ilokano-500 transition duration-300 group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-orange-400 uppercase tracking-widest">Salita 09</span>
+                            <span class="bg-stone-700 text-stone-300 text-xs px-2.5 py-1 rounded-lg group-hover:bg-ilokano-500 group-hover:text-white transition">Komunikasyon</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">9. Ammok</h3>
+                        <p class="text-stone-300 text-sm">Nangangahulugang “alam ko”; halimbawa ng paggamit ng sariling wika sa araw-araw.</p>
+                    </div>
+
+                    <!-- 10 -->
+                    <div class="bg-stone-800/90 border border-stone-700/80 rounded-2xl p-5 hover:border-ilokano-500 transition duration-300 group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-orange-400 uppercase tracking-widest">Salita 10</span>
+                            <span class="bg-stone-700 text-stone-300 text-xs px-2.5 py-1 rounded-lg group-hover:bg-ilokano-500 group-hover:text-white transition">Malasakit</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1">10. Kinaasi</h3>
+                        <p class="text-stone-300 text-sm">Nangangahulugang “kabutihan” o malasakit; nagpapakita ng pagiging mabuti sa kapwa.</p>
+                    </div>
+
+                </div>
+            </div>
+        </article>
+
+        <!-- Section: Bakit Dapat Pag-aralan ang Pinagmulan ng mga Ilokano? -->
+        <article class="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-stone-100 transition hover:shadow-2xl">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-orange-100 text-ilokano-600 flex items-center justify-center text-xl font-bold">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <span class="text-xs uppercase font-bold text-ilokano-600 tracking-wider">Bahagi 5</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-stone-900">Bakit Dapat Pag-aralan ang Pinagmulan ng mga Ilokano?</h2>
+                </div>
+            </div>
+            
+            <div class="prose prose-stone max-w-none text-stone-700 space-y-4 text-base sm:text-lg leading-relaxed">
+                <p>
+                    Para sa akin, mahalagang pag-aralan ang pinagmulan ng mga Ilokano upang mas maintindihan natin ang kanilang kultura, wika, tradisyon, at paraan ng pamumuhay. Nakakatulong din ito upang matutuhan nating respetuhin at pahalagahan ang iba't ibang pangkat etnolinggwistiko sa Pilipinas.
+                </p>
+                <p>
+                    Mahalaga rin ang pag-aaral nito dahil ang kultura at wika ay bahagi ng ating pagkakakilanlan bilang mga Pilipino. Kapag alam natin ang pinagmulan ng isang pangkat, mas nauunawaan natin kung bakit mahalaga sa kanila ang kanilang mga tradisyon at wika.
+                </p>
+            </div>
+        </article>
+
+        <!-- Section: Ang Aking Natutuhan & Maikling Buod -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Natutuhan -->
+            <article class="bg-white rounded-3xl p-8 shadow-xl border border-stone-100 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg font-bold">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-stone-900">Ang Aking Natutuhan</h3>
+                    </div>
+                    <p class="text-stone-700 leading-relaxed text-base">
+                        Sa aking pag-aaral, natutuhan ko na ang wika ay hindi lamang ginagamit para makipag-usap. Ang wika ay nagsisilbing bahagi ng kultura at pagkakakilanlan ng isang pangkat. Nalaman ko rin na ang mga Ilokano ay may mayamang kultura na nagpapakita ng paggalang, kasipagan, pagtitiyaga, pagmamahal sa pamilya, at pagpapahalaga sa sariling wika.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-stone-100 flex items-center text-xs text-stone-500">
+                    <i class="fa-solid fa-check-circle text-emerald-600 mr-2 text-base"></i> Kumpletong Aralin sa Araling Panlipunan / Filipino
+                </div>
+            </article>
+
+            <!-- Buod -->
+            <article id="kongklusyon" class="bg-white rounded-3xl p-8 shadow-xl border border-stone-100 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg font-bold">
+                            <i class="fa-solid fa-bookmark"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-stone-900">Maikling Buod</h3>
+                    </div>
+                    <p class="text-stone-700 leading-relaxed text-base">
+                        Sa kabuuan, ang Ilokano ay isang mahalagang etnolinggwistikong pangkat sa Pilipinas na may sariling wika, kultura, at tradisyon. Ang kanilang pinagmulan at paraan ng pamumuhay ay nakaimpluwensiya sa kanilang mga pagpapahalaga tulad ng kasipagan, paggalang, pagtitiyaga, at pagmamahal sa pamilya.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-stone-100 flex items-center text-xs text-stone-500">
+                    <i class="fa-solid fa-star text-amber-500 mr-2 text-base"></i> Indibidwal na Gawain na may Mataas na Kalidad
+                </div>
+            </article>
+        </div>
+
+    </main>
+
+    <footer class="bg-stone-900 text-stone-400 mt-20 border-t border-stone-800 py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center space-y-4">
+            <div class="flex items-center justify-center space-x-2 text-white font-bold text-lg">
+                <div class="w-8 h-8 rounded-lg bg-ilokano-500 flex items-center justify-center text-white text-sm">
+                    <i class="fa-solid fa-mountain-sun"></i>
+                </div>
+                <span>Etnolinggwistikong Pangkat na Ilokano</span>
+            </div>
+            <p class="text-sm text-stone-400 max-w-md mx-auto">
+                Isang web blog para sa indibidwal na gawain na naglalahad ng kultura, wika, at pagpapahalaga ng mga Ilokano sa Pilipinas.
+            </p>
+            <div class="pt-4 text-xs text-stone-300 border-t border-stone-800">
+                &copy; 2026 Indibidwal na Gawain. Lahat ng karapatan ay nakalaan.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let isReading = false;
+        let speechUtterance = null;
+
+        function toggleAudioReader() {
+            const btnText = document.getElementById('readText');
+            const btnIcon = document.getElementById('readIcon');
+            
+            if (!('speechSynthesis' in window)) {
+                alert('Paumanhin, ang iyong browser ay hindi sumusuporta sa text-to-speech.');
+                return;
+            }
+
+            if (isReading) {
+                window.speechSynthesis.cancel();
+                isReading = false;
+                btnText.innerText = 'Pakinggan ang Blog';
+                btnIcon.className = 'fa-solid fa-volume-high';
+            } else {
+                const textToRead = document.getElementById('panimula').innerText + " " + document.getElementById('pinagmulan').innerText + " " + document.getElementById('pagpapahalaga').innerText;
+                speechUtterance = new SpeechSynthesisUtterance(textToRead);
+                speechUtterance.lang = 'fil-PH';
+                speechUtterance.rate = 1.0;
+                
+                speechUtterance.onend = function() {
+                    isReading = false;
+                    btnText.innerText = 'Pakinggan ang Blog';
+                    btnIcon.className = 'fa-solid fa-volume-high';
+                };
+
+                window.speechSynthesis.speak(speechUtterance);
+                isReading = true;
+                btnText.innerText = 'Itigil ang Pagbasa';
+                btnIcon.className = 'fa-solid fa-volume-xmark';
+            }
+        }
+    </script>
+</body>
+</html>
